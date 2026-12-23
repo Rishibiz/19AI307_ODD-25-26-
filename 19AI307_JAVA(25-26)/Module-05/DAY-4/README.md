@@ -1,32 +1,30 @@
-# Ex.No:5(E) MULTITHREADING - SYNCHRONIZATION
+# Ex.No:5(D) THREAD PRIORITY
 
 ## QUESTION:
-Maintain two int variables a and b, read their initial values from the user. Use a synchronized block to swap them and print the swapped values.
+Write a Java program to implement multithreading by extending the Thread class.
 
 ## AIM:
-To write a Java program that reads two integers from the user and swaps their values using a synchronized block to demonstrate synchronization.
+To write a Java program that demonstrates multithreading by creating a user-defined thread class that extends Thread and executes its own run() method.
 
 ## ALGORITHM:
-1. Read two integer values a and b from the user.
+1. Create a class MyThread that extends the Thread class.
 
-2. Create a lock object to use inside the synchronized block.
+2. Override the run() method to print numbers from 1 to 5.
 
-3. Enter the synchronized block using the lock object.
+3. In the main() method, print a message indicating the main thread execution.
 
-4. Swap the values of a and b using a temporary variable.
+4. Create an instance of MyThread.
 
-5. Exit the synchronized block once the swap is complete.
+5. Call the start() method to begin execution in a separate thread.
 
-6. Print the swapped values of a and b.
+6. Allow the thread to run independently from the main thread.
 
-7. Close the scanner.
-
-8. End the program.
+7. End the program.
 
 ## PROGRAM:
 ```java
 /*
-Program to implement the Synchronization concept using Java
+Program to implement a Thread Priority Concept using Java
 Developed by: Rishi Chandran R
 RegisterNumber: 212223043005
 */
@@ -34,30 +32,24 @@ RegisterNumber: 212223043005
 
 ## SOURCE CODE:
 ```java
-import java.util.Scanner;
-
-public class SwapUsingSynchronized {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int a = sc.nextInt();
-        int b = sc.nextInt();
-        Object lock = new Object();
-
-        synchronized (lock) {
-            int temp = a;
-            a = b;
-            b = temp;
+public class MyThread extends Thread {
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("Thread: " + i);
         }
 
-        System.out.println("a = " + a);
-        System.out.println("b = " + b);
-        sc.close();
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Main thread finished");
+        MyThread t = new MyThread();
+        t.start();
     }
 }
 ```
 
 ## OUTPUT:
-<img width="457" height="390" alt="image" src="https://github.com/user-attachments/assets/2fb44153-47e4-4ac3-8872-e321e221fc56" />
+<img width="612" height="355" alt="image" src="https://github.com/user-attachments/assets/b583e00e-99ec-4ea3-b48f-e1305b42e783" />
 
 ## RESULT:
-Therefore the program successfully swaps two integers within a synchronized block, demonstrating the concept of synchronization in Java.
+Therefore the program successfully creates a separate thread by extending Thread and executes the overridden run() method.
